@@ -25,8 +25,9 @@ diff the PR actually carries has paid for itself here.
 
 ## Decision
 
-- **Both reviews are `/code-review` at effort `high`**, run from the
-  session. `max` and `ultra` are the maintainer's to ask for.
+- **Both reviews are `/code-review` at effort `high`**, with
+  `--include-nits`, run from the session. `max` and `ultra` are the
+  maintainer's to ask for.
 - **The local pass keeps ADR 009's position**: once, last in phase 4,
   on the committed branch against `main` (`main...HEAD`, named
   explicitly), after the `connection-auditor`'s findings are applied
@@ -67,8 +68,18 @@ include. If a review re-raises a declined finding, that instruction
 has failed: fix the mechanism (an index of decisions at the root, for
 one) before declining the finding again.
 
-`REVIEW.md` is read from `main`, so a change to it is never tested by
-the PR that makes it; the next series' phase 4 is its first run.
+`REVIEW.md` is read from origin's default branch, so a change to it is
+never tested by the PR that makes it; the next series' phase 4 is its
+first run. The clone must also know which branch that is
+(`refs/remotes/origin/HEAD`): without it the review skips `REVIEW.md` and
+says so in one line. Plan 021's own pass found this — a review carrying
+that line has not passed the gate.
+
+Both commands carry `--include-nits`. Below `max` the skill omits nits
+from its report, and by its own description a broken `CLAUDE.md` rule can
+be graded as one — which would leave the colour and structure checks out
+of a "clean" review. That grading was reported by the plan-021 pass and
+not confirmed against the docs; the flag is the safe side of the doubt.
 
 If PRs start being opened outside a session, the declined Action earns
 a second look — edit this entry to say so.

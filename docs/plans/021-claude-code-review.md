@@ -127,6 +127,10 @@ Decline:
 - **Uninstall the CodeRabbit GitHub app from this repository before
   this PR opens.** With `.coderabbit.yaml` deleted the app falls back
   to its defaults and would review the PR that removes it.
+- **Run `git remote set-head origin --auto` once in this clone**, in
+  your own terminal with no Claude command running. Until
+  `refs/remotes/origin/HEAD` exists, every review here skips `REVIEW.md`
+  (phase 3's first finding).
 - The `coderabbit` plugin stays enabled in the user settings unless
   another repo has also dropped it — not this plan's call.
 
@@ -172,5 +176,18 @@ Both settled by the maintainer, 2026-12-12, as recommended:
   `-s 2` (1568 × 1938) and read against `CLAUDE.md`: 27 numbered arrows,
   no CodeRabbit, bot or pause left, each phase-4 and phase-5 arrow
   matching a sentence of "Review loop"
-- [ ] Phase 3
+- [x] Phase 3: one `/code-review high main...HEAD` pass, three findings,
+  all fixed. (1) **The pass ran without `REVIEW.md`** — not because the
+  file is off `main`, as this plan predicted, but because the clone has
+  no `refs/remotes/origin/HEAD` (confirmed: `git symbolic-ref` fails);
+  the fix is the maintainer's one command above, and `CLAUDE.md` now
+  makes that notice a failed gate. (2) `REVIEW.md` flagged every
+  pre-ticked new reference, dropping the old config's "with no
+  verification statement" — the unconditional form ADR 006 declined;
+  the scripted read had passed it, because it matched the phrase and
+  not the condition. (3) Below `max` the skill omits nits, and a broken
+  `CLAUDE.md` rule may be graded as one: both commands now carry
+  `--include-nits` (the grading is the reviewer's report, not confirmed
+  against the docs — ADR 011 says so). No rerun: the next pass is the
+  PR's
 - [ ] Phase 4

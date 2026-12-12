@@ -72,25 +72,35 @@ exists. (`clean-drafts` keeps finals; `make clean` removes everything.)
 Both reviews are Claude Code's `/code-review` at effort `high`, run from
 the session (ADR 011, which reverses ADR 009's CodeRabbit budget). The
 reviewer reads this file and [`REVIEW.md`](REVIEW.md) — the latter from
-`main`, so an edit to it steers nothing until it merges. `max` and `ultra`
-are the maintainer's to ask for, never the loop's.
+origin's default branch, so an edit to it steers nothing until it merges.
+`max` and `ultra` are the maintainer's to ask for, never the loop's.
+
+**A review that prints "REVIEW.md wasn't followed" has not passed the
+gate.** The clone must know origin's default branch: if
+`git symbolic-ref refs/remotes/origin/HEAD` fails, the maintainer runs
+`git remote set-head origin --auto` once, in their own terminal, and the
+pass is run again. (Plan 021's own pass ran without `REVIEW.md` for exactly
+this reason, and nothing but that one line said so.)
 
 - **The local pass runs once, last.** Phase 4 is a sequence: the
   `connection-auditor` first (its findings build things), findings applied
   and committed, a self-check of the diff against this file (colour,
   structure, `Text` markup — cheaper than a review), *then*
-  `/code-review high main...HEAD` on the committed branch. Name the range:
-  the default target is "ahead of upstream", which is empty once the
-  branch is pushed. Rerun it only when code changed after it.
+  `/code-review high --include-nits main...HEAD` on the committed branch.
+  Name the range: the default target is "ahead of upstream", which is empty
+  once the branch is pushed. Keep `--include-nits`: below `max` the skill
+  leaves nits out of its report, and a broken rule of this file can be
+  graded as one. Rerun it only when code changed after it.
 - **Same-spot stop rule.** Two consecutive local passes each finding a new
   edge in the same function or scene: stop, and write the check that would
   have caught both (a test, or a layout-linter rule) before the next pass.
 - **At most two passes on the PR.** Once the PR is open, one
-  `/code-review high <PR#> --comment` — the findings land on the PR as its
-  record. Read every finding before touching anything; batch every fix
-  into **one** push; then one further pass — only if a finding required a
-  change. The 1080p render waits until the round is closed (a late finding
-  would stale it). A third pass is the maintainer's call.
+  `/code-review high --include-nits <PR#> --comment` — the findings land
+  on the PR as its record. Read every finding before touching anything;
+  batch every fix into **one** push; then one further pass — only if a
+  finding required a change. The 1080p render waits until the round is
+  closed (a late finding would stale it). A third pass is the maintainer's
+  call.
 - A finding is fixed, or declined with a reason as an ADR — `REVIEW.md`
   sends the reviewer to the ADR index before it raises anything, so a
   declined finding stays declined.

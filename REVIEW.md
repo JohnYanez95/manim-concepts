@@ -2,8 +2,8 @@
 
 How a code review of this repo spends its attention. [`CLAUDE.md`](CLAUDE.md)
 holds the rules a change must follow and is read alongside this file;
-nothing here restates it. This file is read from `main`, so an edit to it
-steers reviews only once it has merged.
+nothing here restates it. This file is read from origin's default branch,
+so an edit to it steers reviews only once it has merged.
 
 ## Posture
 
@@ -53,7 +53,7 @@ the finding says what the new evidence is.
   removed. A tick in a commit whose message states the maintainer verified
   the sources is legitimate, and an AI co-author trailer on that commit is
   expected. A tick with no such statement is a finding, and so is a new
-  reference that arrives already ticked.
+  reference that arrives already ticked with no such statement.
 
 ### `utils/**` — the shared layer
 
