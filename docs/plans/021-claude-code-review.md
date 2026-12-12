@@ -2,7 +2,8 @@
 
 Branch: `chore/claude-code-review`, cut from fetched `main` (fdf2672,
 the plan-019 merge). Started: 2026-12-12. PR #22 (plan 020) was still
-open that day and touches none of the files below.
+open that day; the two share only the root `README.md`, in separate
+hunks.
 
 The maintainer's word (2026-12-12): CodeRabbit has been removed from
 the loop; replace it with a Claude Code review. No scene, README table
@@ -84,8 +85,9 @@ Adopt:
   the `connection-auditor`'s findings are applied and the self-check is
   done. Rerun only when code changed after it.
 - **A2. A second pass on the PR, run from the session** (open call
-  1): when the PR is open, one `/code-review <PR#> --comment`, so the
-  findings land on the PR as its record. It replaces the bot's
+  1): when the PR is open, one
+  `/code-review high --include-nits <PR#> --comment`, so the findings
+  land on the PR as its record. It replaces the bot's
   automatic review. The case for keeping a second pass is measured: on
   PR #22 the PR-side review found seven valid findings after a clean
   local pass by the same engine, one of them a picture contradicting
@@ -95,10 +97,11 @@ Adopt:
 - **A3. Effort level `high`** for both passes (open call 2). `max`
   and `ultra` are the maintainer's to ask for.
 - **A4. `REVIEW.md` at the root** takes over the guidance listed above
-  that lives nowhere else. It does not restate `CLAUDE.md`, which the
-  reviewer reads anyway. It tells the reviewer to read
-  `docs/adr/README.md` before raising anything — an instruction, not a
-  documented include, so phase 3 records whether it was honoured.
+  that lives nowhere else. Where it repeats a `CLAUDE.md` rule it is for
+  the review-side half — what is and is not a finding. It tells the
+  reviewer to read `docs/adr/README.md` before raising anything — an
+  instruction, not a documented include, so phase 3 records whether it
+  was honoured.
 - **A5. The same-spot stop rule stands** unchanged, as do "a finding is
   fixed, or declined with a reason as an ADR" and the phase-4 sequence.
 - **A6. `.coderabbit.yaml` is deleted** and ADR 011 records the change;
@@ -120,13 +123,16 @@ Decline:
   opened outside a session.
 - **D2. Subdirectory `REVIEW.md` files.** Path-specific rules are
   documented for protected branches; one root file with headed
-  sections is enough for six paths.
+  sections is enough for the handful of paths that need a note.
 
 ## For the maintainer, outside the repo
 
-- **Uninstall the CodeRabbit GitHub app from this repository before
-  this PR opens.** With `.coderabbit.yaml` deleted the app falls back
-  to its defaults and would review the PR that removes it.
+- **Uninstall the CodeRabbit GitHub app from this repository.** With
+  `.coderabbit.yaml` deleted the app runs on its defaults. Asked for
+  before the PR opened; the PR opened with the app still installed —
+  it posted one comment and a skipped check run on PR #23, and no
+  review. It must be gone before the merge: on defaults there is no
+  pause, no path instruction and no ADR in front of it.
 - **Run `git remote set-head origin --auto` once in this clone**, in
   your own terminal with no Claude command running. Until
   `refs/remotes/origin/HEAD` exists, every review here skips `REVIEW.md`
@@ -142,7 +148,7 @@ Decline:
 | 1 | `REVIEW.md`; `.coderabbit.yaml` deleted; ADR 011, ADR 009's status line, the index rows; `CLAUDE.md` (phase rows 4–5, the workflow paragraph, "Review budget" → "Review loop"); README steps 3–5 and the diagram's alt text; the test docstring | `make check`; every unique instruction in the deleted config found in `REVIEW.md` or `CLAUDE.md` by a scripted read, the check itself checked against a copy with one line removed |
 | 2 | `docs/workflow.mmd` — phase 4's last step and phase 5 redrawn for A1–A2; `docs/workflow.png` re-rendered | Diagram renders; PNG opened and read against the `CLAUDE.md` text — every arrow cites a rule that exists |
 | 3 | One `/code-review high` pass on this branch (the new loop, used on itself); no auditor — no topic or wiki edge is touched | Review clean; recorded here that `REVIEW.md` could not steer this run (it is not on `main` yet) |
-| 4 | PR; one `/code-review <PR#> --comment` pass if A2 stands; batched fixes in one push | Round closed; passes spent recorded here |
+| 4 | PR; one `/code-review high --include-nits <PR#> --comment` pass; batched fixes in one push; one further pass only if a finding required a change | Round closed; passes spent recorded here |
 
 After the merge: the first run that `REVIEW.md` can steer is the next
 series' phase 4. Its plan records whether the reviewer honoured the
@@ -190,4 +196,21 @@ Both settled by the maintainer, 2026-12-12, as recommended:
   `--include-nits` (the grading is the reviewer's report, not confirmed
   against the docs — ADR 011 says so). No rerun: the next pass is the
   PR's
-- [ ] Phase 4
+- [ ] Phase 4: PR #23 opened 2026-12-12. **Pass 1 of 2**
+  (`/code-review high --include-nits 23 --comment`): eleven findings —
+  one important, ten nits — all posted on the PR, all valid, all fixed
+  in one push. The important one: phase 3's new gate named one cause
+  for "REVIEW.md wasn't followed" and its own PR could never meet it;
+  the notice has two causes (the unset `origin/HEAD`, fixed by the
+  maintainer that day; and the file not yet on the default branch,
+  true of this PR alone) and `CLAUDE.md` now names both. The rest:
+  ADR 009's three declines carried into ADR 011 with reasons that hold
+  without CodeRabbit; `--include-pre-existing` declined there on
+  purpose; the brief's two promised uses bound by one sentence in
+  `CLAUDE.md` Step 0; `REVIEW.md` no longer claims to restate nothing,
+  and cites ADR 005 for pixel tests and ADR 011 for coverage; the
+  range's stated reason corrected (phase 1's entry above gives the old
+  one — the installed skill defaults to the whole branch against
+  origin's default branch); this plan's PR command, path count and
+  PR #22 sentence trued. Pass 1 also printed the notice, second cause
+  — as predicted for this PR

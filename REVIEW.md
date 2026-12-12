@@ -1,9 +1,11 @@
 # REVIEW.md
 
 How a code review of this repo spends its attention. [`CLAUDE.md`](CLAUDE.md)
-holds the rules a change must follow and is read alongside this file;
-nothing here restates it. This file is read from origin's default branch,
-so an edit to it steers reviews only once it has merged.
+holds the rules a change must follow and is read alongside this file. A
+few of its rules reappear below, where a reviewer needs the other half —
+what is, and is not, a finding; if the two ever differ, `CLAUDE.md` wins.
+This file is read from origin's default branch, so an edit to it steers
+reviews only once it has merged.
 
 ## Posture
 
@@ -71,7 +73,8 @@ here.
 - A test that renders real video is a finding. The render path is mocked on
   purpose; a real render makes the suite take minutes and depend on ffmpeg
   and LaTeX.
-- Do not ask for coverage of the animation code itself (ADR 005).
+- Do not ask for pixel or frame-comparison tests of rendered output
+  (ADR 005), or for coverage of the animation code itself (ADR 011).
 
 ### `docs/adr/**`
 

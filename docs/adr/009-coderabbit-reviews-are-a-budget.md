@@ -3,7 +3,8 @@
 Status: **reversed by [ADR 011](011-review-is-claude-code-review.md)**
 (2026-12-12) — CodeRabbit left the loop, and the budget went with it. The
 phase-4 sequence, the same-spot stop rule and the three declined items
-below survive; ADR 011 says how. Kept as written from here down.
+below survive: ADR 011 restates each with the reasons that still hold.
+Kept as written from here down.
 
 Originally: accepted — adopts a practice from the maintainer's `job-search`
 repo, and declines three parts of it.

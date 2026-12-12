@@ -23,6 +23,6 @@ part.
 | [006](006-human-ticked-references-stay-ticked.md) | Human-ticked reference checkboxes stay ticked |
 | [007](007-plans-pin-digests-not-transcripts.md) | Plans pin research digests, not full transcripts |
 | [008](008-every-series-carries-its-primitive-forward.md) | Every series carries its study-guide primitive forward — suspended by ADR 010 |
-| [009](009-coderabbit-reviews-are-a-budget.md) | CodeRabbit reviews are a budget: one local pass, two bot reviews; draft-first PRs declined — reversed by ADR 011 |
+| [009](009-coderabbit-reviews-are-a-budget.md) | CodeRabbit reviews are a budget: one local pass, two bot reviews; draft-first PRs declined — the budget reversed by ADR 011, the declines carried into it |
 | [010](010-study-guide-work-waits-for-a-request.md) | Study-guide work waits for the maintainer's explicit request (suspends ADR 008's standing process) |
 | [011](011-review-is-claude-code-review.md) | Review is Claude Code's `/code-review`: one local pass, at most two on the PR; CodeRabbit leaves the loop (reverses ADR 009); a GitHub Action declined |

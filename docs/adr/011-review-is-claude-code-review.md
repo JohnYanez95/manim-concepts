@@ -56,6 +56,31 @@ Declined:
   performs when it opens the PR.
 - **Subdirectory `REVIEW.md` files.** One root file with a section per
   path is enough for the handful of paths that need a note.
+- **`--include-pre-existing`.** Below `max` the skill also leaves out
+  bugs that predate the change. That is kept: a series PR answers for
+  the diff it carries, and a bug in an untouched line belongs to an
+  audit of that module, not to whichever PR happens to open the file.
+  The maintainer can ask for the flag on any pass.
+
+Still declined, carried from ADR 009 with reasons that hold without
+CodeRabbit:
+
+- **Draft-first PRs.** There is no automatic review for a draft to hold
+  back — the PR pass runs when the session starts it — and no CI to
+  wait on.
+- **A separate recurring-findings checklist.** `CLAUDE.md` is that
+  list, most of it mechanised. `REVIEW.md` is not a second one: it
+  holds the reviewer's posture, not a history of past findings.
+- **Squash merges and the builder / reviewer / critic split.** Not
+  review questions; this repo's merge commits and phase gates stand.
+
+Carried from `.coderabbit.yaml`, which had no ADR for it:
+
+- **No coverage of the animation code is asked for.** Scene code is
+  verified by the layout linter, the render and the eyes; a unit test
+  of it would pin geometry that is meant to be tuned, and fail on a
+  manim or font update with nothing wrong — ADR 005's reasoning, one
+  step out.
 
 ## Consequences
 
@@ -72,8 +97,10 @@ one) before declining the finding again.
 never tested by the PR that makes it; the next series' phase 4 is its
 first run. The clone must also know which branch that is
 (`refs/remotes/origin/HEAD`): without it the review skips `REVIEW.md` and
-says so in one line. Plan 021's own pass found this — a review carrying
-that line has not passed the gate.
+says so in one line. Plan 021's passes printed that line for both causes
+in turn — the unset ref locally, then the unmerged file on the PR. A
+review carrying it has not passed the gate, except on the PR that adds
+the file.
 
 Both commands carry `--include-nits`. Below `max` the skill omits nits
 from its report, and by its own description a broken `CLAUDE.md` rule can

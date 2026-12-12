@@ -41,7 +41,8 @@ gate, updated as phases complete, never deleted.
   computation). Their reports are pinned into the plan; the scene design is
   built from them; **every on-screen number traces to the verifier's
   report**; every source consulted lands in the topic README's References
-  as `- [ ]`.
+  as `- [ ]`. The researcher's opening question heads the scene design,
+  and its "what this adds" becomes a sentence of the topic README's Scope.
 - **The final phase is always a fully rendered PR.** "Code works" is not
   finished.
 
@@ -76,21 +77,25 @@ origin's default branch, so an edit to it steers nothing until it merges.
 `max` and `ultra` are the maintainer's to ask for, never the loop's.
 
 **A review that prints "REVIEW.md wasn't followed" has not passed the
-gate.** The clone must know origin's default branch: if
-`git symbolic-ref refs/remotes/origin/HEAD` fails, the maintainer runs
-`git remote set-head origin --auto` once, in their own terminal, and the
-pass is run again. (Plan 021's own pass ran without `REVIEW.md` for exactly
-this reason, and nothing but that one line said so.)
+gate** — read the cause it gives; there are two. *The clone does not know
+origin's default branch*: `git symbolic-ref refs/remotes/origin/HEAD`
+fails, the maintainer runs `git remote set-head origin --auto` once in
+their own terminal, and the pass is run again. *The file is not on the
+default branch*: expected only on a PR that adds `REVIEW.md` (plan 021's
+PR was the one); that pass stands, with the notice recorded in the plan.
+Anywhere else it means `main` has lost the file — stop and restore it.
 
 - **The local pass runs once, last.** Phase 4 is a sequence: the
   `connection-auditor` first (its findings build things), findings applied
   and committed, a self-check of the diff against this file (colour,
   structure, `Text` markup — cheaper than a review), *then*
   `/code-review high --include-nits main...HEAD` on the committed branch.
-  Name the range: the default target is "ahead of upstream", which is empty
-  once the branch is pushed. Keep `--include-nits`: below `max` the skill
-  leaves nits out of its report, and a broken rule of this file can be
-  graded as one. Rerun it only when code changed after it.
+  Name the range: an explicit one does not depend on what the installed
+  version defaults to, or on `origin/HEAD` being set. Keep
+  `--include-nits`: below `max` the skill leaves nits out of its report,
+  and a broken rule of this file can be graded as one. Bugs that predate
+  the change stay out on purpose (ADR 011). Rerun it only when code
+  changed after it.
 - **Same-spot stop rule.** Two consecutive local passes each finding a new
   edge in the same function or scene: stop, and write the check that would
   have caught both (a test, or a layout-linter rule) before the next pass.
