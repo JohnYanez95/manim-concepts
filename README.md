@@ -176,7 +176,7 @@ re-renders what changed. Pass `--no-cache` if a stale partial is suspected.
 ### How a series gets built
 
 Every series runs the same agentic workflow — research first, phase
-gates, two review passes — one before the PR, one on it — and a knowledge graph
+gates, a code review before the PR, and a knowledge graph
 that keeps the topics honest about what they promise each other:
 
 ![Sequence diagram of the series workflow: the maintainer starts a
@@ -184,8 +184,7 @@ branch; the main agent runs pedagogy-researcher and source-verifier
 before any scene; phases 1-3 build against commit gates while the
 maintainer verifies references; phase 4 runs the connection-auditor,
 applies its findings, then one local Claude code-review pass; phase 5
-opens the PR, runs one code-review pass on it, batches fixes into one push
-with at most one further pass, then renders the finals](docs/workflow.png)
+opens the PR, then renders the finals](docs/workflow.png)
 
 To use it: say "start the TOPIC branch" and the phases run — plans land
 in [`docs/plans/`](docs/plans/), the graph in
@@ -216,13 +215,10 @@ Iterating at 1080p is a waste of wall-clock, so the loop itself is draft-first:
    address what it finds — once, after the `connection-auditor`'s findings
    are in, so it reads the diff the PR will carry. The PR should open clean
    rather than accumulate rounds.
-4. Open the PR, then run `/code-review` on it once as the second pass; its
-   findings are posted as PR comments. Batch the fixes into one push and run
-   one further pass only if a finding required a change
+4. Open the PR. That one local pass is the whole review loop
    ([ADR 011](docs/adr/011-review-is-claude-code-review.md);
    [`REVIEW.md`](REVIEW.md) is what steers the reviewer).
-5. Once the round is closed: finalise, then `make clean-drafts` and
-   render at the 1080p default.
+5. Finalise, then `make clean-drafts` and render at the 1080p default.
 
 ```bash
 uv run python combinatorics/counting_rules_manim.py -q draft   # iterate

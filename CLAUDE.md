@@ -52,8 +52,8 @@ gate, updated as phases complete, never deleted.
 | 1 | Topic dir, README skeleton, first scene stub | `make check` |
 | 2 | Scenes, iterated at draft quality | Layout linter clean + drafts verified by eye |
 | 3 | Numbered concepts table, references as `- [ ]`; new series → re-render `docs/assets/welcome.gif` (its series row is hand-listed). **No study-guide work unless the maintainer has asked for it for this series** (ADR 010) — never propose it, never list its absence as a gap; when asked, ADR 008's method applies | `make test` |
-| 4 | `connection-auditor` pass, findings applied and committed; *then* one local `/code-review` pass on the diff the PR will carry (see Review loop) | Review clean |
-| 5 | PR, then one `/code-review` pass on it from the session, findings posted as PR comments; fixes batched into one push; one further pass only if a finding required a change; finalise once the round is closed | `clean-drafts` + 1080p render; PR passes spent (≤ 2) recorded in the plan |
+| 4 | `connection-auditor` pass, findings applied and committed; *then* one local `/code-review` pass on the diff the PR will carry (see Review) | Review clean |
+| 5 | PR; anything the maintainer raises on it batched into one push; then finalise | `clean-drafts` + 1080p render |
 
 ## Workflow: draft first, review before PR, finalise last
 
@@ -62,53 +62,28 @@ Never render at the default 1080p while iterating.
 Plan (Step 0) → iterate at `--quality draft` (480p15) → verify the render
 (see below; "the file exists" is not verification) → **local Claude
 review before the PR** (`/code-review` on the committed branch — not
-optional, and run once: see Review loop) → open the PR, then one
-`/code-review` pass on it as the second pass → address its findings in one
-batched push, finalise → `make clean-drafts`, then
+optional, and run once: see Review) → open the PR → finalise →
+`make clean-drafts`, then
 render at the 1080p default — the PR is only done once the final render
 exists. (`clean-drafts` keeps finals; `make clean` removes everything.)
 
-### Review loop
+### Review
 
-Both reviews are Claude Code's `/code-review` at effort `high`, run from
-the session (ADR 011, which reverses ADR 009's CodeRabbit budget). The
-reviewer reads this file and [`REVIEW.md`](REVIEW.md) — the latter from
-origin's default branch, so an edit to it steers nothing until it merges.
-`max` and `ultra` are the maintainer's to ask for, never the loop's.
+One Claude Code review before the PR opens, and that is the whole loop
+(ADR 011): `/code-review high --include-nits main...HEAD` on the committed
+branch, last in phase 4 — after the `connection-auditor`'s findings are
+applied and committed, so it reads the diff the PR will carry. Fix what it
+finds, or decline a finding with a reason as an ADR. No second pass on the
+PR, no counting of passes: more review happens when the maintainer asks
+for it. If the maintainer types `/ship` instead, that command runs the
+same review and opens the PR itself, and it satisfies this gate; `/ship`
+and `/steward` are theirs to type, never the agent's to start.
 
-**A review that prints "REVIEW.md wasn't followed" has not passed the
-gate** — read the cause it gives; there are two. *The clone does not know
-origin's default branch*: `git symbolic-ref refs/remotes/origin/HEAD`
-fails, the maintainer runs `git remote set-head origin --auto` once in
-their own terminal, and the pass is run again. *The file is not on the
-default branch*: expected only on a PR that adds `REVIEW.md` (plan 021's
-PR was the one); that pass stands, with the notice recorded in the plan.
-Anywhere else it means `main` has lost the file — stop and restore it.
-
-- **The local pass runs once, last.** Phase 4 is a sequence: the
-  `connection-auditor` first (its findings build things), findings applied
-  and committed, a self-check of the diff against this file (colour,
-  structure, `Text` markup — cheaper than a review), *then*
-  `/code-review high --include-nits main...HEAD` on the committed branch.
-  Name the range: an explicit one does not depend on what the installed
-  version defaults to, or on `origin/HEAD` being set. Keep
-  `--include-nits`: below `max` the skill leaves nits out of its report,
-  and a broken rule of this file can be graded as one. Bugs that predate
-  the change stay out on purpose (ADR 011). Rerun it only when code
-  changed after it.
-- **Same-spot stop rule.** Two consecutive local passes each finding a new
-  edge in the same function or scene: stop, and write the check that would
-  have caught both (a test, or a layout-linter rule) before the next pass.
-- **At most two passes on the PR.** Once the PR is open, one
-  `/code-review high --include-nits <PR#> --comment` — the findings land
-  on the PR as its record. Read every finding before touching anything;
-  batch every fix into **one** push; then one further pass — only if a
-  finding required a change. The 1080p render waits until the round is
-  closed (a late finding would stale it). A third pass is the maintainer's
-  call.
-- A finding is fixed, or declined with a reason as an ADR — `REVIEW.md`
-  sends the reviewer to the ADR index before it raises anything, so a
-  declined finding stays declined.
+The reviewer reads this file and [`REVIEW.md`](REVIEW.md), the latter from
+origin's default branch. If a pass prints "REVIEW.md wasn't followed",
+read the cause: either the clone does not know origin's default branch
+(the maintainer runs `git remote set-head origin --auto` once), or the
+file is not on that branch — expected only on a PR that adds it.
 
 ## Verifying anything
 

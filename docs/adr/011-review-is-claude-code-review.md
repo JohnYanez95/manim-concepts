@@ -1,7 +1,9 @@
 # ADR 011: Review is Claude Code's `/code-review` — CodeRabbit leaves the loop
 
 Status: accepted (2026-12-12) — reverses
-[ADR 009](009-coderabbit-reviews-are-a-budget.md).
+[ADR 009](009-coderabbit-reviews-are-a-budget.md). **Amended the same
+day**: the pass on the PR and the same-spot stop rule are dropped — see
+"Amendment" at the end, which wins wherever the text above it differs.
 
 ## Context
 
@@ -110,3 +112,26 @@ not confirmed against the docs; the flag is the safe side of the doubt.
 
 If PRs start being opened outside a session, the declined Action earns
 a second look — edit this entry to say so.
+
+## Amendment (2026-12-12): one pass, no structure around it
+
+The loop above was built and used on its own PR (#23). The local pass
+found three things and the PR pass eleven, all valid; the second PR
+pass was started and the maintainer stopped it: the repo does not need
+a rigorous structure of code reviews.
+
+So the loop is **one `/code-review high --include-nits main...HEAD`
+pass before the PR opens**, and nothing more. Dropped: the pass on the
+PR with `--comment`, the "at most two" count and its record in the
+plan, the same-spot stop rule (there is no second pass for it to
+stop), and the rule that the 1080p render waits on a review round.
+More review happens when the maintainer asks for it.
+
+What stands: `REVIEW.md`, the phase-4 position of the pass, "a finding
+is fixed, or declined with a reason as an ADR", and everything under
+Declined.
+
+The cost is known: on PR #22 and on PR #23 the PR-side pass found
+valid things the local pass had not. If a shipped series carries an
+error a second pass would plausibly have caught, edit this entry — the
+second pass is the lever.

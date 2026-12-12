@@ -29,7 +29,7 @@ sequenceDiagram
     end
 
     rect rgba(160, 140, 100, 0.12)
-        note over C, CR: Phase 4 — audit, then review, in sequence (ADR 011)
+        note over C, CR: Phase 4 — audit, then one review (ADR 011)
         C->>CA: graph-first incremental audit<br/>(diff from the wiki stamp)
         CA-->>C: promised, delivered, possible, health
         C->>B: audit findings applied and committed<br/>log appended, stamp advanced
@@ -37,20 +37,12 @@ sequenceDiagram
         C->>CR: ONE local pass, last — the committed branch,<br/>the diff the PR will carry (main...HEAD)
         CR-->>C: findings — steered by CLAUDE.md and REVIEW.md
         C->>B: fixed, or declined via ADR
-        note over C, CR: rerun only if code changed after the pass<br/>two passes, new edge, same spot → stop:<br/>write the test or linter rule first
     end
 
     rect rgba(160, 120, 120, 0.12)
-        note over M, CR: Phase 5 — ship, on at most two passes on the PR
+        note over M, B: Phase 5 — ship
         C->>M: PR (body names the next branch's gaps)
-        C->>CR: pass 1 on the PR (--comment)
-        CR-->>C: findings, posted as PR comments
-        opt a finding required a change
-            C->>C: read every finding first<br/>batch every fix into ONE push
-            C->>CR: pass 2 on the PR, the last<br/>— a third is the maintainer's call
-            CR-->>C: findings, posted as PR comments
-        end
-        C->>C: round closed: make clean-drafts, render 1080p60<br/>verify count, ffprobe, frames
-        C->>B: plan closed (PR passes spent recorded),<br/>finalise log entry
+        C->>C: make clean-drafts, render 1080p60<br/>verify count, ffprobe, frames
+        C->>B: plan closed, finalise log entry
         M->>C: merge — next series cuts fresh from main
     end

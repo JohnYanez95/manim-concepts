@@ -196,7 +196,7 @@ Both settled by the maintainer, 2026-12-12, as recommended:
   `--include-nits` (the grading is the reviewer's report, not confirmed
   against the docs — ADR 011 says so). No rerun: the next pass is the
   PR's
-- [ ] Phase 4: PR #23 opened 2026-12-12. **Pass 1 of 2**
+- [x] Phase 4: PR #23 opened 2026-12-12. **Pass 1 of 2**
   (`/code-review high --include-nits 23 --comment`): eleven findings —
   one important, ten nits — all posted on the PR, all valid, all fixed
   in one push. The important one: phase 3's new gate named one cause
@@ -213,4 +213,12 @@ Both settled by the maintainer, 2026-12-12, as recommended:
   one — the installed skill defaults to the whole branch against
   origin's default branch); this plan's PR command, path count and
   PR #22 sentence trued. Pass 1 also printed the notice, second cause
-  — as predicted for this PR
+  — as predicted for this PR.
+  **Pass 2 was started and the maintainer stopped it** (2026-12-12):
+  the repo does not need a rigorous structure of code reviews. The
+  pass-1 fixes therefore went unreviewed, and the loop itself was cut
+  down in the same PR: one local pass before the PR and nothing more —
+  A2 (the PR pass), the count and the same-spot stop rule withdrawn;
+  `CLAUDE.md` "Review", README steps 4–5, the diagram and ADR 011's
+  amendment say so. Decisions A2 and A5 above stand as written, as the
+  record of what was first built
