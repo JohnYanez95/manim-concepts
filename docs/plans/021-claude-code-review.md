@@ -165,6 +165,12 @@ Both settled by the maintainer, 2026-12-12, as recommended:
   24 of 24 instructions unique to the old config found in `REVIEW.md` or
   `CLAUDE.md` — and the check checked: a copy of `REVIEW.md` without the
   "renders real video" line fails it, 23 of 24. `make check` green (299)
-- [ ] Phase 2
+- [x] Phase 2: `docs/workflow.mmd` — the two CodeRabbit participants
+  become one `/code-review`; phase 4's last arrow names `main...HEAD`
+  and its reply names `CLAUDE.md` and `REVIEW.md`; phase 5 is pass 1 on
+  the PR, then the optional batched push and pass 2. PNG re-rendered at
+  `-s 2` (1568 × 1938) and read against `CLAUDE.md`: 27 numbered arrows,
+  no CodeRabbit, bot or pause left, each phase-4 and phase-5 arrow
+  matching a sentence of "Review loop"
 - [ ] Phase 3
 - [ ] Phase 4

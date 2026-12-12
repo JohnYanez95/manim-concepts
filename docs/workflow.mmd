@@ -6,8 +6,7 @@ sequenceDiagram
     participant SV as source-verifier
     participant B as Bookkeeping<br/>(plans, wiki, ADRs)
     participant CA as connection-auditor
-    participant CR as CodeRabbit<br/>(local CLI)
-    participant Bot as CodeRabbit bot<br/>(on the PR)
+    participant CR as /code-review<br/>(Claude Code, effort high)
 
     M->>C: start the TOPIC branch
     C->>C: checkout main, pull, verify the tip<br/>cut a FRESH feat/TOPIC from it — never stack
@@ -30,27 +29,28 @@ sequenceDiagram
     end
 
     rect rgba(160, 140, 100, 0.12)
-        note over C, CR: Phase 4 — two reviews, in sequence (ADR 009)
+        note over C, CR: Phase 4 — audit, then review, in sequence (ADR 011)
         C->>CA: graph-first incremental audit<br/>(diff from the wiki stamp)
         CA-->>C: promised, delivered, possible, health
         C->>B: audit findings applied and committed<br/>log appended, stamp advanced
         C->>C: self-check the diff against CLAUDE.md<br/>(colour, structure, Text markup)
-        C->>CR: ONE local pass, last — the committed branch,<br/>the diff the PR will carry (--base main)
-        CR-->>C: content findings
+        C->>CR: ONE local pass, last — the committed branch,<br/>the diff the PR will carry (main...HEAD)
+        CR-->>C: findings — steered by CLAUDE.md and REVIEW.md
         C->>B: fixed, or declined via ADR
         note over C, CR: rerun only if code changed after the pass<br/>two passes, new edge, same spot → stop:<br/>write the test or linter rule first
     end
 
     rect rgba(160, 120, 120, 0.12)
-        note over M, Bot: Phase 5 — ship, on a budget of two bot reviews
+        note over M, CR: Phase 5 — ship, on at most two passes on the PR
         C->>M: PR (body names the next branch's gaps)
-        Bot-->>C: review 1 — automatic on open, then the bot pauses
+        C->>CR: pass 1 on the PR (--comment)
+        CR-->>C: findings, posted as PR comments
         opt a finding required a change
-            C->>C: read every thread first<br/>batch every fix into ONE push
-            C->>Bot: @coderabbitai review<br/>(once, inside the rate-limit window)
-            Bot-->>C: review 2, the last — a third is the maintainer's call
+            C->>C: read every finding first<br/>batch every fix into ONE push
+            C->>CR: pass 2 on the PR, the last<br/>— a third is the maintainer's call
+            CR-->>C: findings, posted as PR comments
         end
-        C->>C: bot round closed: make clean-drafts, render 1080p60<br/>verify count, ffprobe, frames
-        C->>B: plan closed (reviews spent recorded), finalise log entry<br/>— pushes free under the pause
+        C->>C: round closed: make clean-drafts, render 1080p60<br/>verify count, ffprobe, frames
+        C->>B: plan closed (PR passes spent recorded),<br/>finalise log entry
         M->>C: merge — next series cuts fresh from main
     end
