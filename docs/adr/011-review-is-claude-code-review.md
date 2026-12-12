@@ -1,0 +1,74 @@
+# ADR 011: Review is Claude Code's `/code-review` — CodeRabbit leaves the loop
+
+Status: accepted (2026-12-12) — reverses
+[ADR 009](009-coderabbit-reviews-are-a-budget.md).
+
+## Context
+
+The maintainer removed CodeRabbit from the loop and asked for a Claude
+Code review in its place (plan 021). ADR 009's rules were shaped by
+CodeRabbit's allowance — a rolling per-developer window shared across
+repos — and most of them lose their reason without it.
+
+What the replacement offers, from the Claude Code docs as read on
+2026-12-12 (v2.1.346): `/code-review` runs in the session against a
+range or a PR number, at an effort level, and can post its findings as
+PR comments. It reads `CLAUDE.md` and a root `REVIEW.md`, the latter
+from the default branch only. It draws on plan usage, with no
+per-review allowance. The managed review that runs on GitHub by itself
+is a Team and Enterprise product; the maintainer's plan is Max.
+
+One measurement carried over: on PR #22 the PR-side review found seven
+valid findings after a clean local pass by the same engine — one of
+them a picture contradicting its own equation. A second pass on the
+diff the PR actually carries has paid for itself here.
+
+## Decision
+
+- **Both reviews are `/code-review` at effort `high`**, run from the
+  session. `max` and `ultra` are the maintainer's to ask for.
+- **The local pass keeps ADR 009's position**: once, last in phase 4,
+  on the committed branch against `main` (`main...HEAD`, named
+  explicitly), after the `connection-auditor`'s findings are applied
+  and the self-check is done. It reruns only when code changed after
+  it.
+- **The PR gets one pass with `--comment`** once it is open, so the
+  findings are on the PR. Fixes are batched into one push; one further
+  pass only if a finding required a change; a third is the
+  maintainer's call. The 1080p render waits until the round is closed.
+- **`REVIEW.md` replaces `.coderabbit.yaml`** as the home of review
+  guidance that `CLAUDE.md` does not carry: the posture (lax on style,
+  strict on structure and claims), the per-path notes, and how the
+  repo's records — ADRs, plans, the wiki — are to be read.
+- **The same-spot stop rule stands**, as does "a finding is fixed, or
+  declined with a reason as an ADR".
+
+Dropped with CodeRabbit: the pause, the rate-limit window, the
+`@coderabbitai review` request, and the word "budget". What remains is
+economy — one pass per stage, a rerun only on a changed diff.
+
+Declined:
+
+- **A GitHub Action reviewing every PR** (`claude-code-action`). It
+  would add a workflow file, a repository secret and an app install to
+  a repo that has no CI, to automate a step the session already
+  performs when it opens the PR.
+- **Subdirectory `REVIEW.md` files.** One root file with a section per
+  path is enough for the handful of paths that need a note.
+
+## Consequences
+
+A plan's phase-5 entry records the PR passes spent (one or two).
+
+`REVIEW.md` cannot include `docs/adr/` — its `@` lines reach root-level
+files only — so the declined record reaches the reviewer through an
+instruction to read the ADR index first, not through a documented
+include. If a review re-raises a declined finding, that instruction
+has failed: fix the mechanism (an index of decisions at the root, for
+one) before declining the finding again.
+
+`REVIEW.md` is read from `main`, so a change to it is never tested by
+the PR that makes it; the next series' phase 4 is its first run.
+
+If PRs start being opened outside a session, the declined Action earns
+a second look — edit this entry to say so.

@@ -156,7 +156,15 @@ Both settled by the maintainer, 2026-12-12, as recommended:
 
 - [x] Phase 0: the maintainer asked for the change and settled both
   open calls as recommended, 2026-12-12
-- [ ] Phase 1
+- [x] Phase 1: `REVIEW.md` written; `.coderabbit.yaml` deleted; ADR 011
+  recorded, ADR 009 marked reversed, both index rows; `CLAUDE.md`'s phase
+  rows 4–5, workflow paragraph and "Review loop" section (the local pass
+  names its range, `main...HEAD` — the default target is "ahead of
+  upstream", empty once a branch is pushed); README steps 3–5, the
+  workflow sentence and the alt text; the test docstring. Scripted read:
+  24 of 24 instructions unique to the old config found in `REVIEW.md` or
+  `CLAUDE.md` — and the check checked: a copy of `REVIEW.md` without the
+  "renders real video" line fails it, 23 of 24. `make check` green (299)
 - [ ] Phase 2
 - [ ] Phase 3
 - [ ] Phase 4

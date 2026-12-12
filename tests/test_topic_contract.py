@@ -1,7 +1,7 @@
 """Mechanical enforcement of the topic contract.
 
 The contract lives in the root README under "The topic contract". Prose that
-nobody checks decays, and CodeRabbit reviewing a diff cannot see that a topic
+nobody checks decays, and a review reading a diff cannot see that a topic
 added six months ago has since drifted — so the parts of the contract that can
 be checked by a machine are checked here.
 

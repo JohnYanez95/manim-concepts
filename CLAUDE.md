@@ -51,49 +51,49 @@ gate, updated as phases complete, never deleted.
 | 1 | Topic dir, README skeleton, first scene stub | `make check` |
 | 2 | Scenes, iterated at draft quality | Layout linter clean + drafts verified by eye |
 | 3 | Numbered concepts table, references as `- [ ]`; new series → re-render `docs/assets/welcome.gif` (its series row is hand-listed). **No study-guide work unless the maintainer has asked for it for this series** (ADR 010) — never propose it, never list its absence as a gap; when asked, ADR 008's method applies | `make test` |
-| 4 | `connection-auditor` pass, findings applied and committed; *then* one local CodeRabbit pass on the diff the PR will carry (see Review budget) | Review clean |
-| 5 | PR, the bot's one automatic review; fixes batched into one push; one re-review request only if a finding required a change; finalise once the bot round is closed | `clean-drafts` + 1080p render; bot reviews spent (≤ 2) recorded in the plan |
+| 4 | `connection-auditor` pass, findings applied and committed; *then* one local `/code-review` pass on the diff the PR will carry (see Review loop) | Review clean |
+| 5 | PR, then one `/code-review` pass on it from the session, findings posted as PR comments; fixes batched into one push; one further pass only if a finding required a change; finalise once the round is closed | `clean-drafts` + 1080p render; PR passes spent (≤ 2) recorded in the plan |
 
 ## Workflow: draft first, review before PR, finalise last
 
 Never render at the default 1080p while iterating.
 
 Plan (Step 0) → iterate at `--quality draft` (480p15) → verify the render
-(see below; "the file exists" is not verification) → **local CodeRabbit
-review before the PR** (`coderabbit:code-review` skill on the branch — not
-optional, not the same as the bot, and run once: see Review budget) → open
-the PR, the bot as independent second pass → address the bot review in one
+(see below; "the file exists" is not verification) → **local Claude
+review before the PR** (`/code-review` on the committed branch — not
+optional, and run once: see Review loop) → open the PR, then one
+`/code-review` pass on it as the second pass → address its findings in one
 batched push, finalise → `make clean-drafts`, then
 render at the 1080p default — the PR is only done once the final render
 exists. (`clean-drafts` keeps finals; `make clean` removes everything.)
 
-### Review budget
+### Review loop
 
-CodeRabbit reviews are a budget, not a loop to spin (ADR 009): the bot's
-allowance is a rolling per-developer window that shrinks with weekly volume
-and is shared with the maintainer's other repos; the local CLI has its own
-five per hour. PRs #15–#17 each drew a rate-limit notice, and every PR spent
-a second bot review nobody asked for.
+Both reviews are Claude Code's `/code-review` at effort `high`, run from
+the session (ADR 011, which reverses ADR 009's CodeRabbit budget). The
+reviewer reads this file and [`REVIEW.md`](REVIEW.md) — the latter from
+`main`, so an edit to it steers nothing until it merges. `max` and `ultra`
+are the maintainer's to ask for, never the loop's.
 
 - **The local pass runs once, last.** Phase 4 is a sequence: the
   `connection-auditor` first (its findings build things), findings applied
   and committed, a self-check of the diff against this file (colour,
-  structure, `Text` markup — cheaper than a review), *then* `coderabbit
-  review --agent --base main` on the committed branch. Rerun it only when
-  code changed after it.
+  structure, `Text` markup — cheaper than a review), *then*
+  `/code-review high main...HEAD` on the committed branch. Name the range:
+  the default target is "ahead of upstream", which is empty once the
+  branch is pushed. Rerun it only when code changed after it.
 - **Same-spot stop rule.** Two consecutive local passes each finding a new
   edge in the same function or scene: stop, and write the check that would
   have caught both (a test, or a layout-linter rule) before the next pass.
-- **At most two bot reviews per PR.** Opening the PR is the one automatic
-  review; the bot then pauses (`auto_pause_after_reviewed_commits: 1`), so
-  pushes are free. Read every thread before touching anything; batch every
-  fix into **one** push; then post one `@coderabbitai review` — only if a
-  finding required a change, and only inside the window the bot's
-  rate-limit notice gives. The 1080p render waits until the bot round is
-  closed (a late finding would stale it); the plan's phase-5 closure then
-  pushes free under the pause. A third review is the maintainer's call.
-- A finding is fixed, or declined with a reason as an ADR — the ADRs are fed
-  to the reviewer as code guidelines, so a declined finding stays declined.
+- **At most two passes on the PR.** Once the PR is open, one
+  `/code-review high <PR#> --comment` — the findings land on the PR as its
+  record. Read every finding before touching anything; batch every fix
+  into **one** push; then one further pass — only if a finding required a
+  change. The 1080p render waits until the round is closed (a late finding
+  would stale it). A third pass is the maintainer's call.
+- A finding is fixed, or declined with a reason as an ADR — `REVIEW.md`
+  sends the reviewer to the ADR index before it raises anything, so a
+  declined finding stays declined.
 
 ## Verifying anything
 
